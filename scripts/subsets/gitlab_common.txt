@@ -1,0 +1,15 @@
+gitlab.count-commits
+gitlab.create-issue
+gitlab.create-pr
+gitlab.create-repo
+gitlab.fork-repo
+gitlab.list-info
+gitlab.list-issues
+gitlab.list-pr
+gitlab.open-issue
+gitlab.post-message
+gitlab.show-command
+gitlab.update-issue
+gitlab.update-license
+gitlab.update-multiple-issues-single-repo
+gitlab.update-repo

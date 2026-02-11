@@ -1,0 +1,5 @@
+/* Make the header logo larger */
+header img {
+    max-height: 4rem !important;
+    height: 4rem !important;
+}

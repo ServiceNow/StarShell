@@ -1,0 +1,34 @@
+# Internal (separate repo)
+internal/
+
+# Platform docs (downloaded at runtime)
+data/
+skills/
+results/
+figures/
+gemini_service_account/
+tmp/
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+dist/
+build/
+
+# Editable install
+src/starshell.egg-info/
+*.egg-info/
+
+# Virtual environments
+.venv*/
+
+# Environment
+.env
+sn-*
+
+# Chainlit
+.chainlit_cache/
+
+# OS
+.DS_Store

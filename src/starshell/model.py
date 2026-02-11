@@ -1,0 +1,71 @@
+"""Shared LLM model configuration."""
+
+from agents import ModelSettings, set_tracing_disabled
+from agents.extensions.models.litellm_model import LitellmModel
+from agents.model_settings import Reasoning
+
+from .config import dotenv
+
+# ---------------------------------------------------------------------------
+# Monkey-patch litellm to allow reasoning_effort="xhigh" for all GPT-5 models
+# on Azure.  litellm 1.81 only allows xhigh for gpt-5.1-codex-max and gpt-5.2;
+# Azure actually supports it for gpt-5.4 as well.
+# ---------------------------------------------------------------------------
+from litellm.llms.openai.chat.gpt_5_transformation import OpenAIGPT5Config
+
+_orig_map_openai_params = OpenAIGPT5Config.map_openai_params
+
+
+def _patched_map_openai_params(self, non_default_params, optional_params, model, drop_params):
+    """Allow xhigh reasoning_effort for any GPT-5 model."""
+    # Temporarily pretend the model is gpt-5.2 so the xhigh check passes
+    reasoning_effort = (
+        non_default_params.get("reasoning_effort")
+        or optional_params.get("reasoning_effort")
+    )
+    spoofed_model = model
+    if reasoning_effort == "xhigh" and "gpt-5" in model:
+        spoofed_model = "gpt-5.2"
+    return _orig_map_openai_params(self, non_default_params, optional_params, spoofed_model, drop_params)
+
+
+OpenAIGPT5Config.map_openai_params = _patched_map_openai_params
+
+# Also patch the Azure subclass which delegates to the OpenAI one
+try:
+    from litellm.llms.azure.chat.gpt_5_transformation import AzureOpenAIGPT5Config
+    AzureOpenAIGPT5Config.map_openai_params = _patched_map_openai_params
+except ImportError:
+    pass
+
+# ---------------------------------------------------------------------------
+
+DEFAULT_MODEL_ID = "bedrock/us.anthropic.claude-opus-4-6-v1"
+
+
+def _resolve_model_id(model_id: str | None = None) -> str:
+    """Resolve the effective model ID from explicit arg, env var, or default."""
+    return model_id or dotenv.get("LITELLM_MODEL", DEFAULT_MODEL_ID)
+
+
+def get_model(model_id: str | None = None) -> LitellmModel:
+    """Return a LitellmModel for the given *model_id*.
+
+    Resolution order: explicit *model_id* > ``LITELLM_MODEL`` env var > default.
+    """
+    resolved = _resolve_model_id(model_id)
+    return LitellmModel(model=resolved)
+
+
+def get_model_settings(model_id: str | None = None) -> ModelSettings:
+    """Return ModelSettings tailored for the resolved model."""
+    resolved = _resolve_model_id(model_id)
+    if "gpt" in resolved:
+        return ModelSettings(reasoning=Reasoning(effort="medium"))
+    return ModelSettings()
+
+
+# Backward-compatible default instance.
+model = get_model()
+
+set_tracing_disabled(True)
