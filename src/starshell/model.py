@@ -48,6 +48,10 @@ def _resolve_model_id(model_id: str | None = None) -> str:
     return model_id or dotenv.get("LITELLM_MODEL", DEFAULT_MODEL_ID)
 
 
+def _is_openrouter_model(model_id: str) -> bool:
+    return model_id.startswith("openrouter/")
+
+
 def get_model(model_id: str | None = None) -> LitellmModel:
     """Return a LitellmModel for the given *model_id*.
 
@@ -62,6 +66,11 @@ def get_model_settings(model_id: str | None = None) -> ModelSettings:
     resolved = _resolve_model_id(model_id)
     if "gpt" in resolved:
         return ModelSettings(reasoning=Reasoning(effort="medium"))
+    if _is_openrouter_model(resolved):
+        # Open-weight models (gemma-4, qwen3.6, …) routed through OpenRouter.
+        # No reasoning_effort — these models don't expose one — and drop any
+        # unknown params so litellm doesn't choke on models missing from its registry.
+        return ModelSettings(extra_body={"drop_params": True})
     return ModelSettings()
 
 

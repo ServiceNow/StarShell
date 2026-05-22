@@ -46,3 +46,19 @@ def test_bedrock_claude_sonnet():
 )
 def test_vertex_gemini():
     _chat("vertex_ai/gemini-3.1-pro-preview")
+
+
+@pytest.mark.skipif(
+    not os.environ.get("OPENROUTER_API_KEY"),
+    reason="OPENROUTER_API_KEY not set",
+)
+def test_openrouter_gemma_4_31b_it():
+    _chat("openrouter/google/gemma-4-31b-it")
+
+
+@pytest.mark.skipif(
+    not os.environ.get("OPENROUTER_API_KEY"),
+    reason="OPENROUTER_API_KEY not set",
+)
+def test_openrouter_qwen3_6_27b():
+    _chat("openrouter/qwen/qwen3.6-27b")

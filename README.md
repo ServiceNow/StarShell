@@ -82,6 +82,10 @@ make run-eval
 # MCP agent on GitLab with a specific model
 make run-eval AGENT=mcp DOMAIN=gitlab MODEL=bedrock/us.anthropic.claude-sonnet-4-6
 
+# Open-weight models via OpenRouter (set OPENROUTER_API_KEY in .env)
+make run-eval AGENT=bash MODEL=openrouter/google/gemma-4-31b-it
+make run-eval AGENT=hybrid MODEL=openrouter/qwen/qwen3.6-27b
+
 # Filter tasks and limit samples
 make run-eval AGENT=playwright DOMAIN=erpnext TASK_NAME="*.create-*" MAX_SAMPLES=5
 
