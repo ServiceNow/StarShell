@@ -44,8 +44,16 @@ def test_bedrock_claude_sonnet():
     not os.environ.get("GOOGLE_APPLICATION_CREDENTIALS"),
     reason="GOOGLE_APPLICATION_CREDENTIALS not set",
 )
-def test_vertex_gemini():
+def test_vertex_gemini_3_1_pro():
     _chat("vertex_ai/gemini-3.1-pro-preview")
+
+
+@pytest.mark.skipif(
+    not os.environ.get("GOOGLE_APPLICATION_CREDENTIALS"),
+    reason="GOOGLE_APPLICATION_CREDENTIALS not set",
+)
+def test_vertex_gemini_3_5_flash():
+    _chat("vertex_ai/gemini-3.5-flash")
 
 
 @pytest.mark.skipif(

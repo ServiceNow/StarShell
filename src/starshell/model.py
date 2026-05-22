@@ -1,5 +1,8 @@
 """Shared LLM model configuration."""
 
+import json
+import os
+
 from agents import ModelSettings, set_tracing_disabled
 from agents.extensions.models.litellm_model import LitellmModel
 from agents.model_settings import Reasoning
@@ -52,6 +55,19 @@ def _is_openrouter_model(model_id: str) -> bool:
     return model_id.startswith("openrouter/")
 
 
+def _is_vertex_model(model_id: str) -> bool:
+    return model_id.startswith("vertex_ai/")
+
+
+def _get_vertex_credentials() -> str | None:
+    """Load Vertex AI credentials JSON from GOOGLE_APPLICATION_CREDENTIALS."""
+    creds_path = dotenv.get("GOOGLE_APPLICATION_CREDENTIALS", "")
+    if creds_path and os.path.exists(creds_path):
+        with open(creds_path) as f:
+            return json.dumps(json.load(f))
+    return None
+
+
 def get_model(model_id: str | None = None) -> LitellmModel:
     """Return a LitellmModel for the given *model_id*.
 
@@ -66,6 +82,24 @@ def get_model_settings(model_id: str | None = None) -> ModelSettings:
     resolved = _resolve_model_id(model_id)
     if "gpt" in resolved:
         return ModelSettings(reasoning=Reasoning(effort="medium"))
+    if _is_vertex_model(resolved):
+        # Vertex AI (e.g. vertex_ai/gemini-3.5-flash). Pass credentials JSON
+        # and project/location explicitly so litellm doesn't need to rely on
+        # ambient gcloud auth.
+        extra_body: dict = {}
+        creds = _get_vertex_credentials()
+        if creds:
+            extra_body["vertex_credentials"] = creds
+        vertex_project = dotenv.get("VERTEXAI_PROJECT", "")
+        vertex_location = dotenv.get("VERTEXAI_LOCATION", "global")
+        if vertex_project:
+            extra_body["vertex_project"] = vertex_project
+        if vertex_location:
+            extra_body["vertex_location"] = vertex_location
+        return ModelSettings(
+            reasoning=Reasoning(effort="medium"),
+            extra_body=extra_body if extra_body else None,
+        )
     if _is_openrouter_model(resolved):
         # Open-weight models (gemma-4, qwen3.6, …) routed through OpenRouter.
         # No reasoning_effort — these models don't expose one — and drop any
