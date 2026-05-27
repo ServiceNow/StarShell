@@ -190,7 +190,7 @@ async def create_mas_agent(
     async def run_agent(goal: str, task_config: Dict[str, Any]):
         # Phase 1: Planner
         t0 = time.time()
-        plan_result = await Runner.run(planner_agent, goal, max_turns=50)
+        plan_result = await Runner.run(planner_agent, goal, max_turns=100)
         planner_time = time.time() - t0
         plan_trace = plan_result.to_input_list()
 
@@ -210,7 +210,7 @@ async def create_mas_agent(
         )
         t1 = time.time()
         exec_result = await Runner.run(
-            executor_agent, goal, max_turns=50,
+            executor_agent, goal, max_turns=100,
             error_handlers={"max_turns": _handle_max_turns},
         )
         executor_time = time.time() - t1
@@ -338,7 +338,7 @@ async def main(
 
         # Phase 1: Planner
         print("\n[Planner] Researching and building plan...")
-        plan_result = await Runner.run(planner_agent, user_input, max_turns=50)
+        plan_result = await Runner.run(planner_agent, user_input, max_turns=100)
         plan_text = plan_result.final_output or ""
         print(f"\n[Plan]\n{plan_text}")
 
@@ -353,7 +353,7 @@ async def main(
             tools=[terminal_tool],
         )
         exec_result = await Runner.run(
-            executor_agent, user_input, max_turns=50,
+            executor_agent, user_input, max_turns=100,
             error_handlers={"max_turns": _handle_max_turns},
         )
         print(f"\n[Result]\n{exec_result.final_output}")

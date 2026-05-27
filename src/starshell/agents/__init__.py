@@ -134,7 +134,7 @@ async def run_once(agent: Agent, goal: str) -> Tuple[List[Dict[str, str]], list,
     *usage* is aggregated token usage across all LLM calls.
     """
     result = await Runner.run(
-        agent, goal, max_turns=50,
+        agent, goal, max_turns=100,
         error_handlers={"max_turns": _handle_max_turns},
     )
     raw_trace = result.to_input_list()

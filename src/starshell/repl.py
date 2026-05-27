@@ -35,7 +35,7 @@ async def run_repl(agent: Agent, banner: str = "StarShell"):
             messages = user_input
 
         result = Runner.run_streamed(
-            agent, messages, max_turns=50,
+            agent, messages, max_turns=100,
             error_handlers={"max_turns": _handle_max_turns},
         )
 
