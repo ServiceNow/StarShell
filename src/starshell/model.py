@@ -99,12 +99,36 @@ def _get_vertex_credentials() -> str | None:
     return None
 
 
+def _hosted_vllm_base_url(model_id: str) -> str | None:
+    """Look up a per-model base URL from HOSTED_VLLM_ENDPOINTS (JSON map).
+
+    For ``hosted_vllm/<model>``, return the URL from a JSON map env var like
+    ``HOSTED_VLLM_ENDPOINTS={"gemma4-31B-it": "https://...", ...}``. Falls
+    through to None if no map is set or the model isn't listed; litellm then
+    falls back to its native ``HOSTED_VLLM_API_BASE`` env var (single-endpoint).
+    """
+    if not model_id.startswith("hosted_vllm/"):
+        return None
+    raw = dotenv.get("HOSTED_VLLM_ENDPOINTS", "").strip().strip("'\"")
+    if not raw:
+        return None
+    try:
+        endpoints = json.loads(raw)
+    except json.JSONDecodeError:
+        return None
+    model_name = model_id.split("/", 1)[1]
+    return endpoints.get(model_name)
+
+
 def get_model(model_id: str | None = None) -> LitellmModel:
     """Return a LitellmModel for the given *model_id*.
 
     Resolution order: explicit *model_id* > ``LITELLM_MODEL`` env var > default.
     """
     resolved = _resolve_model_id(model_id)
+    base_url = _hosted_vllm_base_url(resolved)
+    if base_url:
+        return LitellmModel(model=resolved, base_url=base_url)
     return LitellmModel(model=resolved)
 
 

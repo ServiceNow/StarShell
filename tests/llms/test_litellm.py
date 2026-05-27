@@ -14,10 +14,12 @@ load_dotenv(Path(__file__).resolve().parent.parent.parent / ".env")
 import litellm
 
 
-def _chat(model: str) -> str:
+def _chat(model: str, api_base: str | None = None) -> str:
+    kwargs = {"api_base": api_base} if api_base else {}
     resp = litellm.completion(
         model=model,
         messages=[{"role": "user", "content": "What is the capital of France?"}],
+        **kwargs,
     )
     content = resp.choices[0].message.content
     assert content and len(content) > 0
@@ -70,3 +72,24 @@ def test_openrouter_gemma_4_31b_it():
 )
 def test_openrouter_qwen3_6_27b():
     _chat("openrouter/qwen/qwen3.6-27b")
+
+
+@pytest.mark.skipif(
+    not (os.environ.get("HOSTED_VLLM_ENDPOINTS") or os.environ.get("HOSTED_VLLM_API_BASE")),
+    reason="HOSTED_VLLM_ENDPOINTS / HOSTED_VLLM_API_BASE not set",
+)
+def test_hosted_vllm():
+    # Iterates every model in HOSTED_VLLM_ENDPOINTS so adding a new endpoint
+    # to .env automatically extends test coverage. Falls back to
+    # HOSTED_VLLM_MODEL (or 'gemma4-31B-it') for single-endpoint setups.
+    import json
+
+    raw = os.environ.get("HOSTED_VLLM_ENDPOINTS", "").strip().strip("'\"")
+    if raw:
+        endpoints = json.loads(raw)
+        assert endpoints, "HOSTED_VLLM_ENDPOINTS is empty"
+        for model_name, api_base in endpoints.items():
+            _chat(f"hosted_vllm/{model_name}", api_base=api_base)
+    else:
+        model_name = os.environ.get("HOSTED_VLLM_MODEL", "gemma4-31B-it")
+        _chat(f"hosted_vllm/{model_name}")
