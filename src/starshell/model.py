@@ -42,6 +42,16 @@ except ImportError:
     pass
 
 # ---------------------------------------------------------------------------
+# Global retry config: every LLM call (inside an agent turn) retries up to 5
+# times on transient errors (429 rate limits, 5xx, connection resets) with
+# exponential backoff. Prevents a single rate-limit blip from killing a task.
+# ---------------------------------------------------------------------------
+import litellm
+
+litellm.num_retries = 5
+litellm.request_timeout = 120
+
+# ---------------------------------------------------------------------------
 
 DEFAULT_MODEL_ID = "bedrock/us.anthropic.claude-opus-4-6-v1"
 
@@ -53,6 +63,27 @@ def _resolve_model_id(model_id: str | None = None) -> str:
 
 def _is_openrouter_model(model_id: str) -> bool:
     return model_id.startswith("openrouter/")
+
+
+# Per-model OpenRouter provider-routing chain. Empirical reliability (May 2026):
+# Parasail's bf16 endpoint is heavily per-key rate-limited (~3% success on burst);
+# Novita's bf16 is the most reliable full-precision option (~85%); SiliconFlow
+# and DeepInfra fp8 are a quality step down but rarely throttle.
+_OPENROUTER_PROVIDER_CHAINS: dict[str, list[str]] = {
+    "openrouter/google/gemma-4-31b-it": [
+        "novita/bf16",
+        "siliconflow/fp8",
+        "deepinfra/fp8",
+    ],
+    "openrouter/qwen/qwen3.6-27b": [
+        # No bf16 providers; all fp8 or unknown. Burst-tested order: 100%
+        # success at p90 < 2s, skipping wandb (expensive), chutes (p90 17s),
+        # deepinfra (currently down), venice (5/20).
+        "siliconflow/fp8",
+        "morph",
+        "ambient",
+    ],
+}
 
 
 def _is_vertex_model(model_id: str) -> bool:
@@ -104,7 +135,13 @@ def get_model_settings(model_id: str | None = None) -> ModelSettings:
         # Open-weight models (gemma-4, qwen3.6, …) routed through OpenRouter.
         # No reasoning_effort — these models don't expose one — and drop any
         # unknown params so litellm doesn't choke on models missing from its registry.
-        return ModelSettings(extra_body={"drop_params": True})
+        extra: dict = {"drop_params": True}
+        chain = _OPENROUTER_PROVIDER_CHAINS.get(resolved)
+        if chain:
+            # Pin provider order to prefer full-precision (bf16) over quantized.
+            # allow_fallbacks=True so rate-limited providers fail over instead of crashing.
+            extra["provider"] = {"order": chain, "allow_fallbacks": True}
+        return ModelSettings(extra_body=extra)
     return ModelSettings()
 
 

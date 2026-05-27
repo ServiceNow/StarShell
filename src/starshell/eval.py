@@ -14,12 +14,23 @@ from starshell.agents import RunAgentFn
 log = logging.getLogger(__name__)
 
 
+# OpenRouter pricing in USD per 1M tokens (input, output).
+# Fallback for models litellm's registry doesn't cover yet.
+_OPENROUTER_PRICES = {
+    "openrouter/google/gemma-4-31b-it": (0.12, 0.37),
+    "openrouter/qwen/qwen3.6-27b": (0.30, 3.20),
+}
+
+
 def compute_cost(usage: dict, model_id: str) -> float:
     """Compute cost in USD from token usage via litellm pricing."""
     inp = usage.get("input_tokens", 0)
     out = usage.get("output_tokens", 0)
     if not inp and not out:
         return 0.0
+    if model_id in _OPENROUTER_PRICES:
+        per_in, per_out = _OPENROUTER_PRICES[model_id]
+        return (inp * per_in + out * per_out) / 1_000_000
     try:
         from litellm import cost_per_token
         prompt_cost, completion_cost = cost_per_token(
