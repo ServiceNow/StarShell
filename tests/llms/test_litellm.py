@@ -81,7 +81,7 @@ def test_openrouter_qwen3_6_27b():
 def test_hosted_vllm():
     # Iterates every model in HOSTED_VLLM_ENDPOINTS so adding a new endpoint
     # to .env automatically extends test coverage. Falls back to
-    # HOSTED_VLLM_MODEL (or 'gemma4-31B-it') for single-endpoint setups.
+    # HOSTED_VLLM_MODEL (or 'gemma-4-31B-it') for single-endpoint setups.
     import json
 
     raw = os.environ.get("HOSTED_VLLM_ENDPOINTS", "").strip().strip("'\"")
@@ -91,5 +91,5 @@ def test_hosted_vllm():
         for model_name, api_base in endpoints.items():
             _chat(f"hosted_vllm/{model_name}", api_base=api_base)
     else:
-        model_name = os.environ.get("HOSTED_VLLM_MODEL", "gemma4-31B-it")
+        model_name = os.environ.get("HOSTED_VLLM_MODEL", "gemma-4-31B-it")
         _chat(f"hosted_vllm/{model_name}")

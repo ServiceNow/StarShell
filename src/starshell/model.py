@@ -65,27 +65,6 @@ def _is_openrouter_model(model_id: str) -> bool:
     return model_id.startswith("openrouter/")
 
 
-# Per-model OpenRouter provider-routing chain. Empirical reliability (May 2026):
-# Parasail's bf16 endpoint is heavily per-key rate-limited (~3% success on burst);
-# Novita's bf16 is the most reliable full-precision option (~85%); SiliconFlow
-# and DeepInfra fp8 are a quality step down but rarely throttle.
-_OPENROUTER_PROVIDER_CHAINS: dict[str, list[str]] = {
-    "openrouter/google/gemma-4-31b-it": [
-        "novita/bf16",
-        "siliconflow/fp8",
-        "deepinfra/fp8",
-    ],
-    "openrouter/qwen/qwen3.6-27b": [
-        # No bf16 providers; all fp8 or unknown. Burst-tested order: 100%
-        # success at p90 < 2s, skipping wandb (expensive), chutes (p90 17s),
-        # deepinfra (currently down), venice (5/20).
-        "siliconflow/fp8",
-        "morph",
-        "ambient",
-    ],
-}
-
-
 def _is_vertex_model(model_id: str) -> bool:
     return model_id.startswith("vertex_ai/")
 
@@ -103,7 +82,7 @@ def _hosted_vllm_base_url(model_id: str) -> str | None:
     """Look up a per-model base URL from HOSTED_VLLM_ENDPOINTS (JSON map).
 
     For ``hosted_vllm/<model>``, return the URL from a JSON map env var like
-    ``HOSTED_VLLM_ENDPOINTS={"gemma4-31B-it": "https://...", ...}``. Falls
+    ``HOSTED_VLLM_ENDPOINTS={"gemma-4-31B-it": "https://...", ...}``. Falls
     through to None if no map is set or the model isn't listed; litellm then
     falls back to its native ``HOSTED_VLLM_API_BASE`` env var (single-endpoint).
     """
@@ -159,13 +138,7 @@ def get_model_settings(model_id: str | None = None) -> ModelSettings:
         # Open-weight models (gemma-4, qwen3.6, …) routed through OpenRouter.
         # No reasoning_effort — these models don't expose one — and drop any
         # unknown params so litellm doesn't choke on models missing from its registry.
-        extra: dict = {"drop_params": True}
-        chain = _OPENROUTER_PROVIDER_CHAINS.get(resolved)
-        if chain:
-            # Pin provider order to prefer full-precision (bf16) over quantized.
-            # allow_fallbacks=True so rate-limited providers fail over instead of crashing.
-            extra["provider"] = {"order": chain, "allow_fallbacks": True}
-        return ModelSettings(extra_body=extra)
+        return ModelSettings(extra_body={"drop_params": True})
     return ModelSettings()
 
 
