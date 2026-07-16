@@ -69,6 +69,25 @@ def _is_vertex_model(model_id: str) -> bool:
     return model_id.startswith("vertex_ai/")
 
 
+def _is_bedrock_model(model_id: str) -> bool:
+    return model_id.startswith("bedrock/")
+
+
+def _bedrock_inference_profile_arn(model_id: str) -> str | None:
+    """Look up a per-model inference profile ARN from BEDROCK_INFERENCE_PROFILE_ARNS
+    (JSON map), e.g. {"us.anthropic.claude-sonnet-4-6": "arn:aws:bedrock:...", ...}.
+    """
+    raw = dotenv.get("BEDROCK_INFERENCE_PROFILE_ARNS", "").strip().strip("'\"")
+    if not raw:
+        return None
+    try:
+        arns = json.loads(raw)
+    except json.JSONDecodeError:
+        return None
+    model_name = model_id.split("/", 1)[1]
+    return arns.get(model_name)
+
+
 def _get_vertex_credentials() -> str | None:
     """Load Vertex AI credentials JSON from GOOGLE_APPLICATION_CREDENTIALS."""
     creds_path = dotenv.get("GOOGLE_APPLICATION_CREDENTIALS", "")
@@ -139,6 +158,10 @@ def get_model_settings(model_id: str | None = None) -> ModelSettings:
         # No reasoning_effort — these models don't expose one — and drop any
         # unknown params so litellm doesn't choke on models missing from its registry.
         return ModelSettings(extra_body={"drop_params": True})
+    if _is_bedrock_model(resolved):
+        arn = _bedrock_inference_profile_arn(resolved)
+        if arn:
+            return ModelSettings(extra_body={"model_id": arn})
     return ModelSettings()
 
 
