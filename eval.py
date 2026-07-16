@@ -7,6 +7,7 @@ Usage:
     python eval.py --agent bash                                   # bash terminal agent
     python eval.py --agent mcp                                    # MCP agent
     python eval.py --agent playwright                             # playwright browser agent
+    python eval.py --agent api_call                               # single api_call tool agent
     python eval.py --agent bash --domain gitlab --no-docs --no-skills
     python eval.py --agent bash --task-name "*.create-*" --max-samples 5
 """
@@ -147,7 +148,7 @@ def main():
     parser = argparse.ArgumentParser(description="Evaluate an agent on benchmark tasks")
     parser.add_argument(
         "--agent",
-        choices=["bash", "mcp", "playwright", "mas", "hybrid"],
+        choices=["bash", "mcp", "playwright", "mas", "hybrid", "api_call"],
         required=True,
         help="Agent type to evaluate",
     )

@@ -12,6 +12,7 @@ from agents.mcp import MCPServerStdio, ToolFilterStatic
 
 from starshell.config import dotenv, build_mcp_env, build_playwright_config, build_playwright_login_url
 from starshell.prompt import build_instructions
+from starshell.agents.api_call import _make_api_call
 from starshell.agents.bash import _make_terminal
 from starshell.agents.mcp import _mcp_server_params
 from starshell.agents import TruncatingMCPServer
@@ -88,6 +89,15 @@ async def on_chat_start():
             model_settings=_model_settings,
             instructions=build_instructions(_domain, "playwright"),
             mcp_servers=[TruncatingMCPServer(server)],
+        )
+
+    elif _agent_type == "api_call":
+        agent = Agent(
+            name="StarShell API",
+            model=_model,
+            model_settings=_model_settings,
+            instructions=build_instructions(_domain, "api_call"),
+            tools=[_make_api_call(_domain)],
         )
 
     else:

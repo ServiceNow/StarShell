@@ -76,6 +76,9 @@ def create_agent_factory(
                        model_id=model_id)
     elif agent_type == "mcp":
         return partial(create_mcp_agent, domain=domain, model_id=model_id)
+    elif agent_type == "api_call":
+        from starshell.agents.api_call import create_api_call_agent
+        return partial(create_api_call_agent, domain=domain, model_id=model_id)
     elif agent_type == "playwright":
         return partial(create_playwright_agent, domain=domain, model_id=model_id)
     elif agent_type == "mas":

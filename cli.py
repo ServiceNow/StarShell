@@ -12,6 +12,7 @@ import argparse
 import asyncio
 
 from starshell.model import DEFAULT_MODEL_ID
+from starshell.agents.api_call import main as api_call_main
 from starshell.agents.bash import main as bash_main
 from starshell.agents.mas import main as mas_main
 from starshell.agents.mcp import main as mcp_main
@@ -25,7 +26,7 @@ def main():
     )
     parser.add_argument(
         "--agent",
-        choices=["bash", "mcp", "playwright", "mas", "hybrid"],
+        choices=["bash", "mcp", "playwright", "mas", "hybrid", "api_call"],
         default="bash",
         help="Agent type to launch (default: bash)",
     )
@@ -74,6 +75,8 @@ def main():
                 model_id=args.model,
             )
         )
+    elif args.agent == "api_call":
+        asyncio.run(api_call_main(domain=args.domain, model_id=args.model))
 
 
 if __name__ == "__main__":

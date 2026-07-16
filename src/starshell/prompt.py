@@ -290,6 +290,13 @@ def _role_intro(domain: str, agent_type: str, include_docs: bool = True) -> str:
             f"Use the available tools to interact with the {name} instance "
             "directly — you do not need to make raw API calls or use curl."
         )
+    elif agent_type == "api_call":
+        capability = "a single `api_call` tool"
+        detail = (
+            f"Authentication is handled automatically. Use your own knowledge of the "
+            f"{name} REST API to construct the method, path, and JSON body for each "
+            "call — you do not have access to documentation or a filesystem."
+        )
     elif agent_type == "playwright":
         capability = "a Playwright-controlled browser"
         detail = (
@@ -465,6 +472,27 @@ def _how_to_work(
             )
         )
 
+    elif agent_type == "api_call":
+        return (
+            "## How to work\n\n"
+            f"1. Use the `api_call` tool to make requests to the {meta['name']} REST API. "
+            "Construct the method, path, and JSON body yourself from your own knowledge "
+            "of the API — you do not have docs or a filesystem to consult.\n"
+            "2. When creating or updating records, confirm the result by reading back "
+            "the record after the operation.\n"
+            "3. **When you complete a task**, always provide the user with a direct URL "
+            f"link to the relevant {meta['name']} record so they can verify the result. "
+            f"For example: `{record_example}`.\n"
+            "4. If a request returns an error, read the response body carefully and "
+            "adjust your approach — do not retry the exact same call.\n"
+            "5. When listing records, use query parameters to filter and limit results "
+            "rather than fetching everything."
+            + (
+                "\n" + meta["list_url_instruction"].replace("{url}", url)
+                if "list_url_instruction" in meta else ""
+            )
+        )
+
     elif agent_type == "playwright":
         return (
             "## How to work\n\n"
@@ -551,6 +579,13 @@ def _context_window_section(agent_type: str) -> str:
             "- **Never paginate through large result sets** unless the task specifically "
             "requires it.",
         ]
+    elif agent_type == "api_call":
+        lines += [
+            "- **Always use query parameters** to limit and filter API responses.",
+            "- **Request only the fields you need** if the endpoint supports field selection.",
+            "- **Avoid reading back full records** when you only need to confirm a single field.",
+            "- **Never paginate through large result sets** unless the task specifically requires it.",
+        ]
     elif agent_type == "playwright":
         lines += [
             "- **Prefer targeted snapshots** over full-page snapshots when possible.",
@@ -604,7 +639,7 @@ def build_instructions(
     domain : str
         One of ``"servicenow"``, ``"gitlab"``, ``"erpnext"``.
     agent_type : str
-        One of ``"bash"``, ``"mcp"``, ``"playwright"``.
+        One of ``"bash"``, ``"mcp"``, ``"playwright"``, ``"api_call"``.
     eval_mode : bool
         Kept for backwards compatibility; no longer changes the output.
     include_docs : bool
@@ -618,7 +653,7 @@ def build_instructions(
     """
     if domain not in DOMAINS:
         raise ValueError(f"Unknown domain {domain!r}; choose from {list(DOMAINS)}")
-    if agent_type not in ("bash", "mcp", "playwright", "hybrid"):
+    if agent_type not in ("bash", "mcp", "playwright", "hybrid", "api_call"):
         raise ValueError(f"Unknown agent_type {agent_type!r}")
 
     from .config import load_domain
@@ -640,8 +675,8 @@ def build_instructions(
     if agent_type in ("bash", "hybrid"):
         sections.append(_api_section(domain, runtime, include_post=include_post_examples))
 
-    # 4. Instance URL — mcp/playwright/hybrid
-    if agent_type in ("mcp", "playwright", "hybrid"):
+    # 4. Instance URL — mcp/playwright/hybrid/api_call
+    if agent_type in ("mcp", "playwright", "hybrid", "api_call"):
         sections.append(_instance_section(domain, runtime))
         if agent_type in ("playwright", "hybrid"):
             sections.append(_playwright_navigate_hint())
