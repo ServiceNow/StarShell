@@ -47,6 +47,24 @@ _DOMAIN_ENV = {
     },
 }
 
+# Benchmark/dataset domains that aren't themselves a live environment — their
+# tasks run against one of the domains above. Keyed by the part before the
+# first "_", so versioned dataset domains (e.g. "esmeralda_20260622") alias
+# the same way as the unversioned name.
+_DOMAIN_ALIASES = {
+    "esmeralda": "servicenow",
+}
+
+
+def resolve_domain(domain: str) -> str:
+    """Map a benchmark domain (possibly version-suffixed) to its underlying
+    live-environment domain, e.g. "esmeralda_20260622" -> "servicenow".
+    """
+    if domain in _DOMAIN_ENV:
+        return domain
+    base = domain.split("_", 1)[0]
+    return _DOMAIN_ALIASES.get(base, domain)
+
 
 @dataclass(frozen=True)
 class DomainRuntime:
@@ -60,10 +78,11 @@ class DomainRuntime:
 
 def load_domain(domain: str) -> DomainRuntime:
     """Load runtime configuration for *domain* from the environment."""
-    if domain not in _DOMAIN_ENV:
+    env_domain = resolve_domain(domain)
+    if env_domain not in _DOMAIN_ENV:
         raise ValueError(f"Unknown domain {domain!r}; choose from {list(_DOMAIN_ENV)}")
 
-    cfg = _DOMAIN_ENV[domain]
+    cfg = _DOMAIN_ENV[env_domain]
 
     instance_url = dotenv.get(cfg["url_var"], "").rstrip("/")
 
@@ -102,8 +121,9 @@ def build_mcp_env(domain: str = "servicenow") -> dict:
     """Build env dict for an MCP subprocess."""
     runtime = load_domain(domain)
     mcp_env = {**os.environ, **dotenv}
+    env_domain = resolve_domain(domain)
 
-    if domain == "servicenow":
+    if env_domain == "servicenow":
         mcp_env.update({
             "SERVICENOW_INSTANCE_URL": runtime.instance_url,
             "SERVICENOW_USERNAME": dotenv.get("SERVICENOW_INSTANCE_UNAME", ""),
@@ -114,7 +134,7 @@ def build_mcp_env(domain: str = "servicenow") -> dict:
             mcp_env["SERVICENOW_EXTRA_HTTP_HEADERS"] = json.dumps(runtime.extra_headers)
         log.info("MCP env SERVICENOW_EXTRA_HTTP_HEADERS set: %s", bool(runtime.extra_headers))
         log.debug("MCP env headers keys: %s", list(runtime.extra_headers.keys()) if runtime.extra_headers else [])
-    elif domain == "gitlab":
+    elif env_domain == "gitlab":
         gitlab_token = dotenv.get("GITLAB_TOKEN", "")
         mcp_env.update({
             "GITLAB_URL": runtime.instance_url,
@@ -124,7 +144,7 @@ def build_mcp_env(domain: str = "servicenow") -> dict:
         })
         if runtime.extra_headers:
             mcp_env["GITLAB_EXTRA_HTTP_HEADERS"] = json.dumps(runtime.extra_headers)
-    elif domain == "erpnext":
+    elif env_domain == "erpnext":
         mcp_env.update({
             "ERPNEXT_URL": runtime.instance_url,
             "ERPNEXT_API_KEY": dotenv.get("ERPNEXT_API_KEY", ""),
@@ -159,7 +179,7 @@ def build_playwright_login_url(domain: str = "servicenow") -> str | None:
     runtime = load_domain(domain)
     url = runtime.instance_url
 
-    if domain == "servicenow":
+    if resolve_domain(domain) == "servicenow":
         uname = dotenv.get("SERVICENOW_INSTANCE_UNAME", "")
         pwd = dotenv.get("SERVICENOW_INSTANCE_PWD", "")
         if uname and pwd:

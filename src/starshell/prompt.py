@@ -651,46 +651,47 @@ def build_instructions(
     include_role_intro : bool
         Include the opening role sentence (set False when caller provides its own).
     """
-    if domain not in DOMAINS:
+    from .config import load_domain, resolve_domain
+
+    env_domain = resolve_domain(domain)
+    if env_domain not in DOMAINS:
         raise ValueError(f"Unknown domain {domain!r}; choose from {list(DOMAINS)}")
     if agent_type not in ("bash", "mcp", "playwright", "hybrid", "api_call"):
         raise ValueError(f"Unknown agent_type {agent_type!r}")
-
-    from .config import load_domain
 
     runtime = load_domain(domain)
     sections: list[str] = []
 
     # 1. Role intro
     if include_role_intro:
-        sections.append(_role_intro(domain, agent_type, include_docs=include_docs))
+        sections.append(_role_intro(env_domain, agent_type, include_docs=include_docs))
 
     # 2. Layout — bash/hybrid, if docs or skills
     if agent_type in ("bash", "hybrid") and (include_docs or include_skills):
-        layout = _layout_section(domain, include_docs, include_skills)
+        layout = _layout_section(env_domain, include_docs, include_skills)
         if layout:
             sections.append(layout)
 
     # 3. API examples — bash/hybrid
     if agent_type in ("bash", "hybrid"):
-        sections.append(_api_section(domain, runtime, include_post=include_post_examples))
+        sections.append(_api_section(env_domain, runtime, include_post=include_post_examples))
 
     # 4. Instance URL — mcp/playwright/hybrid/api_call
     if agent_type in ("mcp", "playwright", "hybrid", "api_call"):
-        sections.append(_instance_section(domain, runtime))
+        sections.append(_instance_section(env_domain, runtime))
         if agent_type in ("playwright", "hybrid"):
             sections.append(_playwright_navigate_hint())
 
     # 5. MCP tool categories
     if agent_type == "mcp":
-        sections.append(_mcp_tools_section(domain))
+        sections.append(_mcp_tools_section(env_domain))
 
     # 6. Capabilities — playwright/hybrid
     if agent_type in ("playwright", "hybrid"):
         sections.append(_capabilities_section())
 
     # 7. How to work
-    sections.append(_how_to_work(domain, runtime, agent_type, include_docs))
+    sections.append(_how_to_work(env_domain, runtime, agent_type, include_docs))
 
     # 8. Context window management
     sections.append(_context_window_section(agent_type))
@@ -701,6 +702,6 @@ def build_instructions(
 
     # 10. Tips — playwright/hybrid
     if agent_type in ("playwright", "hybrid"):
-        sections.append(_tips_section(domain))
+        sections.append(_tips_section(env_domain))
 
     return "\n\n".join(sections)

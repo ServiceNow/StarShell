@@ -6,7 +6,7 @@ from typing import Any, Dict
 from agents import Agent
 from agents.mcp import MCPServerStdio
 
-from ..config import build_mcp_env
+from ..config import build_mcp_env, resolve_domain
 from ..model import get_model, get_model_settings
 from ..prompt import build_instructions
 from ..repl import run_repl
@@ -15,19 +15,20 @@ from . import TruncatingMCPServer, run_once
 
 def _mcp_server_params(domain: str, env: dict) -> tuple[str, dict]:
     """Return ``(server_name, MCPServerStdio params)`` for *domain*."""
-    if domain == "servicenow":
+    env_domain = resolve_domain(domain)
+    if env_domain == "servicenow":
         return "ServiceNow", {
             "command": "servicenow-mcp",
             "args": [],
             "env": env,
         }
-    if domain == "gitlab":
+    if env_domain == "gitlab":
         return "GitLab", {
             "command": "npx",
             "args": ["github:patricebechard/gitlab-mcp"],
             "env": env,
         }
-    if domain == "erpnext":
+    if env_domain == "erpnext":
         return "ERPNext", {
             "command": "npx",
             "args": ["github:patricebechard/erpnext-mcp-server"],

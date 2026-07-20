@@ -64,8 +64,8 @@ async def evaluate(
 ) -> Dict[str, Any]:
     """Run the full evaluation and return aggregate results."""
 
-    dataset_name = DOMAIN_DATASETS[domain]
-    ds = load_dataset(dataset_name, split="train")
+    dataset_name, split = DOMAIN_DATASETS[domain]
+    ds = load_dataset(dataset_name, split=split)
     log.info("Loaded %d samples from %s", len(ds), dataset_name)
 
     # Filter
@@ -155,7 +155,7 @@ def main():
     parser.add_argument(
         "--domain",
         default="servicenow",
-        choices=["servicenow", "gitlab", "erpnext"],
+        choices=list(DOMAIN_DATASETS),
         help="Domain to target (default: servicenow)",
     )
     parser.add_argument(
