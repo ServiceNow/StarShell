@@ -1,0 +1,13 @@
+.env
+.git
+__pycache__
+*.pyc
+*.egg-info
+skills/
+data/
+results/
+tmp_*
+.chainlit_cache/
+.claude/
+venv/
+.venv/

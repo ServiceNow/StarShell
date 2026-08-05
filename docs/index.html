@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>StarShell &mdash; Terminal Agents Suffice for Enterprise Automation</title>
+
+  <meta name="description" content="A coding agent equipped only with a terminal and a filesystem can solve many enterprise tasks more effectively by interacting directly with platform APIs." />
+  <meta name="keywords" content="StarShell, terminal agents, enterprise automation, ServiceNow, GitLab, ERPNext, LLM agents" />
+  <meta name="author" content="Patrice Bechard, Orlando Marquez Ayala, Emily Chen, Jordan Skelton, Sagar Davasam, Srinivas Sunkara, Vikas Yadav, Sai Rajeswar" />
+
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="ServiceNow Research" />
+  <meta property="og:title" content="StarShell: Terminal Agents Suffice for Enterprise Automation" />
+  <meta property="og:description" content="Simple terminal agents match or outperform complex agent architectures for enterprise automation." />
+  <meta property="og:url" content="https://servicenow.github.io/StarShell/" />
+
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:site" content="@ServiceNow" />
+
+  <link rel="icon" type="image/png" href="static/images/favicon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bulma@0.9.4/css/bulma.min.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css" />
+  <link rel="stylesheet" href="static/css/index.css" />
+
+  <script defer src="static/js/index.js"></script>
+</head>
+<body>
+
+<!-- ====== Hero ====== -->
+<section class="hero">
+  <div class="hero-body">
+    <div class="container is-max-widescreen">
+      <div class="columns is-centered">
+        <div class="column has-text-centered">
+          <h1 class="title is-1 publication-title">
+            <img src="static/images/favicon.png" alt="" style="height:1.1em;vertical-align:middle;margin-right:0.25em;">
+            StarShell
+          </h1>
+          <h2 class="subtitle is-3" style="margin-top:-1rem;margin-bottom:2rem;color:var(--text-secondary);">
+            Terminal Agents Suffice for Enterprise Automation
+          </h2>
+
+          <div class="is-size-5 publication-authors">
+            <span class="author-block"><a href="https://github.com/patricebechard">Patrice Bechard</a><sup>1</sup>,</span>
+            <span class="author-block"><a href="https://github.com/marquezo">Orlando Marquez Ayala</a><sup>1</sup>,</span>
+            <span class="author-block"><a href="https://github.com/chenemil">Emily Chen</a><sup>1</sup>,</span>
+            <span class="author-block"><a href="https://github.com/jordanaskelton">Jordan Skelton</a><sup>1</sup>,</span>
+            <span class="author-block"><a href="https://github.com/sagards">Sagar Davasam</a><sup>1</sup>,</span>
+            <span class="author-block"><a href="https://www.linkedin.com/in/srinisunkara">Srinivas Sunkara</a><sup>1</sup>,</span>
+            <span class="author-block"><a href="https://github.com/vikas95">Vikas Yadav</a><sup>1</sup>,</span>
+            <span class="author-block"><a href="https://github.com/rajeswar18">Sai Rajeswar</a><sup>1,2,3</sup></span>
+          </div>
+
+          <div class="is-size-5 publication-authors">
+            <span class="author-block"><sup>1</sup>ServiceNow &nbsp;&nbsp; <sup>2</sup>Mila &ndash; Quebec AI Institute &nbsp;&nbsp; <sup>3</sup>Universit&eacute; de Montr&eacute;al</span>
+          </div>
+
+          <div class="publication-links">
+            <span class="link-block">
+              <a href="https://arxiv.org/abs/2604.00073" target="_blank" rel="noopener" class="external-link button is-normal is-rounded is-dark">
+                <span class="icon"><i class="ai ai-arxiv"></i></span><span>Paper</span>
+              </a>
+            </span>
+            <span class="link-block">
+              <a href="https://github.com/ServiceNow/StarShell" target="_blank" rel="noopener" class="external-link button is-normal is-rounded is-dark">
+                <span class="icon"><i class="fab fa-github"></i></span><span>Code</span>
+              </a>
+            </span>
+            <span class="link-block">
+              <a href="https://huggingface.co/collections/ServiceNow-AI/starshell" target="_blank" rel="noopener" class="external-link button is-normal is-rounded is-dark">
+                <span class="icon"><i class="fas fa-database"></i></span><span>Datasets</span>
+              </a>
+            </span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ====== Animation Video ====== -->
+<section class="hero is-light">
+  <div class="hero-body">
+    <div class="container is-max-widescreen">
+      <div class="columns is-centered">
+        <div class="column is-10">
+          <div class="publication-video">
+            <video muted loop playsinline controls>
+              <source src="static/videos/trajectory_animation.mp4" type="video/mp4">
+            </video>
+          </div>
+          <p class="has-text-centered is-size-6" style="margin-top:1rem;color:var(--text-secondary);">
+            <em>Comparison of MCP, Web, and Terminal agents on a ServiceNow catalog ordering task. The terminal agent recovers from errors through iterative API exploration.</em>
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ====== Abstract ====== -->
+<section class="section">
+  <div class="container is-max-widescreen">
+    <div class="columns is-centered has-text-centered">
+      <div class="column is-four-fifths">
+        <h2 class="title is-3">Abstract</h2>
+        <div class="content has-text-justified">
+          <p>
+            There has been growing interest in building agents that can interact with digital platforms to execute meaningful enterprise tasks autonomously. Among the approaches explored are tool-augmented agents built on abstractions such as Model Context Protocol (MCP) and web agents that operate through graphical interfaces. Yet, it remains unclear whether such complex agentic systems are necessary given their cost and operational overhead.
+          </p>
+          <p>
+            We argue that a coding agent equipped only with a terminal and a filesystem can solve many enterprise tasks more effectively by interacting directly with platform APIs. We evaluate this hypothesis across diverse real-world systems and show that these low-level terminal agents match or outperform more complex agent architectures. Our findings suggest that simple programmatic interfaces, combined with strong foundation models, are sufficient for practical enterprise automation.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ====== Overview Figure ====== -->
+<section class="section hero is-light">
+  <div class="container is-max-widescreen">
+    <div class="columns is-centered has-text-centered">
+      <div class="column is-10">
+        <h2 class="title is-3">Overview</h2>
+        <img src="static/images/starshell-main-new.png" alt="StarShell overview" style="border-radius:var(--border-radius-lg);box-shadow:var(--shadow-lg);width:100%;">
+        <p class="has-text-centered is-size-6" style="margin-top:1rem;color:var(--text-secondary);">
+          <em><strong>Overview of StarShell:</strong> a minimal terminal agent for enterprise automation. The agent operates through a terminal and filesystem, optionally using documentation and persistent skills to discover and invoke APIs directly on enterprise platforms (e.g., GitLab, ServiceNow, ERPNext), without relying on GUI interaction or pre-defined tool registries.</em>
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ====== Results ====== -->
+<section class="section">
+  <div class="container is-max-widescreen">
+    <div class="columns is-centered has-text-centered">
+      <div class="column is-full">
+        <h2 class="title is-3">Results</h2>
+        <div class="content has-text-justified">
+          <p>
+            We evaluate three agent architectures &mdash; <strong>Terminal</strong> (bash), <strong>MCP</strong> (tool-augmented), and <strong>Web</strong> (Playwright) &mdash; across three enterprise platforms and multiple foundation models. <em>SR</em> is the success rate (%) and <em>Cost</em> is the average cost per task in USD.
+          </p>
+
+          <div style="overflow-x:auto;">
+            <table class="table is-bordered is-striped is-hoverable is-fullwidth" style="text-align:center;">
+              <thead>
+                <tr>
+                  <th rowspan="2" style="vertical-align:middle;">Agent</th>
+                  <th colspan="2">ServiceNow</th>
+                  <th colspan="2">GitLab</th>
+                  <th colspan="2">ERPNext</th>
+                  <th colspan="2">Overall</th>
+                </tr>
+                <tr>
+                  <th><em>SR</em></th><th><em>Cost</em></th>
+                  <th><em>SR</em></th><th><em>Cost</em></th>
+                  <th><em>SR</em></th><th><em>Cost</em></th>
+                  <th><em>SR</em></th><th><em>Cost</em></th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><th colspan="9" class="has-background-white-ter"><em>Claude Sonnet 4.6</em></th></tr>
+                <tr><td>MCP</td><td>11.5</td><td><strong>0.76</strong></td><td>45.2</td><td>0.48</td><td>55.6</td><td><strong>0.14</strong></td><td>32.9</td><td><strong>0.51</strong></td></tr>
+                <tr><td>Web</td><td><strong>72.4</strong></td><td>4.49</td><td><strong>82.9</strong></td><td>0.88</td><td>61.8</td><td>3.63</td><td><strong>72.2</strong></td><td>3.29</td></tr>
+                <tr><td>Terminal</td><td><strong>73.6</strong></td><td><strong>0.78</strong></td><td>76.5</td><td><strong>0.28</strong></td><td><strong>67.6</strong></td><td>0.46</td><td><strong>72.7</strong></td><td><strong>0.56</strong></td></tr>
+
+                <tr><th colspan="9" class="has-background-white-ter"><em>Claude Opus 4.6</em></th></tr>
+                <tr><td>MCP</td><td>16.1</td><td><strong>0.66</strong></td><td>46.8</td><td>0.90</td><td>68.9</td><td><strong>0.17</strong></td><td>39.2</td><td><strong>0.58</strong></td></tr>
+                <tr><td>Web</td><td><strong>77.6</strong></td><td>4.21</td><td><strong>81.9</strong></td><td>0.85</td><td><strong>81.6</strong></td><td>6.49</td><td><strong>79.9</strong></td><td>3.97</td></tr>
+                <tr><td>Terminal</td><td><strong>79.1</strong></td><td>1.94</td><td><strong>80.2</strong></td><td><strong>0.50</strong></td><td>76.8</td><td>0.72</td><td><strong>78.7</strong></td><td>1.22</td></tr>
+
+                <tr><th colspan="9" class="has-background-white-ter"><em>GPT-5.4 Thinking (Medium)</em></th></tr>
+                <tr><td>MCP</td><td>18.5</td><td><strong>0.14</strong></td><td>47.9</td><td>0.40</td><td>62.8</td><td><strong>0.21</strong></td><td>38.8</td><td>0.23</td></tr>
+                <tr><td>Web</td><td>69.4</td><td>0.54</td><td><strong>81.4</strong></td><td>0.17</td><td><strong>72.5</strong></td><td>0.51</td><td><strong>73.4</strong></td><td>0.43</td></tr>
+                <tr><td>Terminal</td><td><strong>77.0</strong></td><td>0.20</td><td>71.3</td><td><strong>0.13</strong></td><td>70.0</td><td>0.24</td><td><strong>73.5</strong></td><td><strong>0.19</strong></td></tr>
+
+                <tr><th colspan="9" class="has-background-white-ter"><em>Gemini 3.1 Pro</em></th></tr>
+                <tr><td>MCP</td><td>14.2</td><td><strong>0.10</strong></td><td>48.9</td><td>0.15</td><td>62.8</td><td><strong>0.07</strong></td><td>37.1</td><td><strong>0.11</strong></td></tr>
+                <tr><td>Web</td><td>62.1</td><td>0.68</td><td><strong>84.6</strong></td><td>0.22</td><td>65.2</td><td>1.13</td><td>68.9</td><td>0.69</td></tr>
+                <tr><td>Terminal</td><td><strong>78.5</strong></td><td><strong>0.10</strong></td><td>79.8</td><td><strong>0.06</strong></td><td><strong>73.9</strong></td><td>0.10</td><td><strong>77.5</strong></td><td><strong>0.09</strong></td></tr>
+              </tbody>
+            </table>
+            <p class="has-text-centered is-size-6"><em>Terminal agents consistently match or outperform MCP and Web agents while being significantly cheaper. Bold indicates best or tied-best per model&ndash;platform.</em></p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ====== Skills / Memory ====== -->
+<section class="section hero is-light">
+  <div class="container is-max-widescreen">
+    <div class="columns is-centered has-text-centered">
+      <div class="column is-8">
+        <h2 class="title is-3">Skills Accumulation</h2>
+        <div class="content has-text-justified">
+          <p>
+            The terminal agent can persist reusable procedures (skills) across sequential tasks.
+            <strong>Top:</strong> cumulative number of successful tasks.
+            <strong>Middle:</strong> cumulative cost ($USD).
+            <strong>Bottom:</strong> skills directory size (KB).
+            The agent with memory (blue) accumulates reusable procedures; the baseline (black) starts fresh every time.
+          </p>
+        </div>
+        <img src="static/images/skills_grid_compact.png" alt="Skills accumulation over sequential tasks" style="border-radius:var(--border-radius-lg);box-shadow:var(--shadow-lg);width:100%;">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ====== BibTeX ====== -->
+<section class="section hero is-light" id="BibTeX">
+  <div class="container is-max-widescreen content">
+    <div class="bibtex-header">
+      <h2 class="title is-3" style="margin-bottom:0 !important;">BibTeX</h2>
+      <button class="copy-bibtex-btn" onclick="copyBibTeX()" aria-label="Copy BibTeX">
+        <i class="fas fa-copy"></i>
+        <span class="copy-text">Copy</span>
+      </button>
+    </div>
+    <pre id="bibtex-code"><code class="nohighlight">@article{bechard2026terminal,
+  title   = {Terminal Agents Suffice for Enterprise Automation},
+  author  = {Bechard, Patrice and Ayala, Orlando Marquez and Chen, Emily and Skelton, Jordan and Davasam, Sagar and Sunkara, Srinivas and Yadav, Vikas and Rajeswar, Sai},
+  journal = {arXiv preprint arXiv:2604.00073},
+  year    = {2026}
+}</code></pre>
+  </div>
+</section>
+
+<!-- ====== Footer ====== -->
+<footer class="footer">
+  <div class="container is-max-widescreen">
+    <div class="columns">
+      <div class="column has-text-centered">
+        <p class="is-size-5" style="margin-bottom:1rem;">
+          <img src="static/images/favicon.png" alt="" style="height:1.2em;vertical-align:middle;margin-right:0.3em;">
+          <strong>StarShell</strong>
+        </p>
+        <p>&copy; 2026 ServiceNow Research. All rights reserved.</p>
+        <p class="is-size-7" style="margin-top:1rem;">
+          For questions, please contact <a href="mailto:patrice.bechard@servicenow.com">the authors</a>.
+        </p>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- Scroll to top -->
+<button class="scroll-to-top" aria-label="Scroll to top">
+  <i class="fas fa-arrow-up"></i>
+</button>
+
+</body>
+</html>

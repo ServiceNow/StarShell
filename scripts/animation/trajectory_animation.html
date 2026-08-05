@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    background: #fff;
+    width: 1200px;
+    overflow: hidden;
+    font-family: 'Inter', 'Helvetica Neue', Arial, sans-serif;
+  }
+  .header img, .caption img {
+    width: 100%;
+    height: auto;
+    display: block;
+  }
+  .figure-svg {
+    width: 100%;
+    height: auto;
+    display: block;
+  }
+  /* Animation: elements start hidden, fade in when .visible */
+  .anim { opacity: 0; transition: opacity 0.45s ease; }
+  .anim.visible { opacity: 1; }
+</style>
+</head>
+<body>
+
+<!-- Header screenshot -->
+<div class="header"><img src="figure_header.png" alt="Header"></div>
+
+<!-- Main figure as inline SVG -->
+<svg class="figure-svg" viewBox="0 0 1681.1 914.49" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <!-- Arrowhead marker -->
+    <marker id="arrowhead" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+      <polygon points="0 0, 8 3, 0 6" fill="#3a414a"/>
+    </marker>
+  </defs>
+
+  <!-- ══════════════════════════════════════════════════════ -->
+  <!-- BACKGROUND: overall light gray -->
+  <!-- ══════════════════════════════════════════════════════ -->
+  <rect x="0" y="0" width="1681.1" height="914.49" fill="#ffffff" rx="6"/>
+
+  <!-- ══════════════════════════════════════════════════════ -->
+  <!-- TASK PROMPT: user avatar + speech bubble -->
+  <!-- ══════════════════════════════════════════════════════ -->
+  <!-- User avatar -->
+  <text x="260" y="78" text-anchor="middle" font-size="72">👩‍💼</text>
+  <!-- Speech bubble -->
+  <rect x="330" y="20" width="1040" height="70" rx="14" fill="#f0f7f0" stroke="#5a5" stroke-width="2.5"/>
+  <!-- Bubble tail (triangle pointing left) -->
+  <polygon points="330,45 312,55 330,65" fill="#f0f7f0" stroke="#5a5" stroke-width="2.5"/>
+  <rect x="328" y="46" width="8" height="18" fill="#f0f7f0"/>
+  <text x="850" y="66" text-anchor="middle" font-size="26" fill="#333" font-style="italic" font-family="Inter, sans-serif">"Order one iPad Pro (Space Grey, 128GB) from the ServiceNow Catalog."</text>
+
+  <!-- ══════════════════════════════════════════════════════ -->
+  <!-- MCP AGENT PANEL -->
+  <!-- ══════════════════════════════════════════════════════ -->
+  <rect x="3" y="112.8" width="748" height="368" rx="6" fill="#fff0f0"/>
+  <rect x="3" y="112.8" width="748" height="45.55" rx="6" fill="#ffd9d9"/>
+  <text x="377" y="145" text-anchor="middle" font-size="28" font-weight="700" fill="#c0392b" font-family="Inter, sans-serif">MCP Agent 🔧</text>
+
+  <!-- MCP Step 1: Find catalog item ✓ -->
+  <g class="anim" id="mcp-s1">
+    <!-- Agent icon -->
+
+    <text x="52" y="220" text-anchor="middle" font-size="40">🤖</text>
+    <!-- Arrow to box -->
+    <path d="M78 212 L128 212" fill="none" stroke="#3a414a" stroke-width="2" marker-end="url(#arrowhead)"/>
+    <!-- Step box -->
+    <rect x="134" y="187" width="260" height="50" rx="6" fill="#fff" stroke="#27ae60" stroke-width="2.5"/>
+    <circle cx="156" cy="212" r="12" fill="#27ae60"/>
+    <text x="155" y="217" text-anchor="middle" font-size="12" fill="#fff" font-weight="700">✓</text>
+    <text x="178" y="221" font-size="22" font-weight="600" fill="#333" font-family="Inter, sans-serif">Find catalog item</text>
+  </g>
+
+  <!-- MCP Arrow 1→2 (down-right connector) -->
+  <g class="anim" id="mcp-a2">
+    <path d="M394 212 h30 a8 8 0 0 1 8 8 v23.5 a8 8 0 0 1 -8 8 h-205 a8 8 0 0 0 -8 8 v23.5 a8 8 0 0 0 8 8 h14" fill="none" stroke="#3a414a" stroke-width="2" marker-end="url(#arrowhead)"/>
+    <text x="455" y="234" font-size="18" fill="#996633" font-style="italic" font-family="Inter, sans-serif">No ordering</text>
+    <text x="455" y="252" font-size="18" fill="#996633" font-style="italic" font-family="Inter, sans-serif">tool available</text>
+  </g>
+
+  <!-- MCP Step 2: Attempt to order ✗ -->
+  <g class="anim" id="mcp-s2">
+    <rect x="233" y="266" width="260" height="50" rx="6" fill="#fff" stroke="#e74c3c" stroke-width="2.5"/>
+    <circle cx="256" cy="291" r="12" fill="#e74c3c"/>
+    <text x="256" y="296" text-anchor="middle" font-size="14" fill="#fff" font-weight="700">✗</text>
+    <text x="278" y="300" font-size="22" font-weight="600" fill="#333" font-family="Inter, sans-serif">Attempt to order</text>
+  </g>
+
+  <!-- MCP Arrow 2→3 -->
+  <g class="anim" id="mcp-a3">
+    <path d="M493 291 h30 a8 8 0 0 1 8 8 v23.5 a8 8 0 0 1 -8 8 h-194 a8 8 0 0 0 -8 8 v23.5 a8 8 0 0 0 8 8 h14" fill="none" stroke="#3a414a" stroke-width="2" marker-end="url(#arrowhead)"/>
+    <text x="555" y="328" font-size="18" fill="#996633" font-style="italic" font-family="Inter, sans-serif">Wrong Action</text>
+  </g>
+
+  <!-- MCP Step 3: Create incident as workaround ✗ -->
+  <g class="anim" id="mcp-s3">
+    <rect x="343" y="345" width="390" height="50" rx="6" fill="#fff" stroke="#e74c3c" stroke-width="2.5"/>
+    <circle cx="366" cy="370" r="12" fill="#e74c3c"/>
+    <text x="366" y="375" text-anchor="middle" font-size="14" fill="#fff" font-weight="700">✗</text>
+    <text x="388" y="379" font-size="22" font-weight="600" fill="#333" font-family="Inter, sans-serif">Create incident as workaround</text>
+  </g>
+
+  <!-- MCP Result -->
+  <g class="anim" id="mcp-result">
+    <rect x="207" y="415" width="420" height="50" rx="6" fill="#fcc" stroke="#e74c3c" stroke-width="2.5"/>
+    <text x="417" y="448" text-anchor="middle" font-size="28" font-weight="700" fill="#c0392b" font-family="Inter, sans-serif">✗ FAIL | 3 steps | $0.76 | 36s</text>
+  </g>
+
+  <!-- ══════════════════════════════════════════════════════ -->
+  <!-- WEB AGENT PANEL -->
+  <!-- ══════════════════════════════════════════════════════ -->
+  <rect x="783" y="112.8" width="883.1" height="368" rx="6" fill="#fff3d9"/>
+  <rect x="783" y="112.8" width="883.1" height="45.55" rx="6" fill="#ffdda6"/>
+  <text x="1224" y="145" text-anchor="middle" font-size="28" font-weight="700" fill="#c87800" font-family="Inter, sans-serif">Web Agent 🌐</text>
+
+  <!-- Web Step 1: Navigate to catalog ✓ -->
+  <g class="anim" id="web-s1">
+    <!-- Agent icon -->
+
+    <text x="830" y="218" text-anchor="middle" font-size="40">🤖</text>
+    <!-- Arrow -->
+    <path d="M856 210 L885 210" fill="none" stroke="#3a414a" stroke-width="2" marker-end="url(#arrowhead)"/>
+    <!-- Box -->
+    <rect x="891" y="185" width="260" height="50" rx="6" fill="#fff" stroke="#27ae60" stroke-width="2.5"/>
+    <circle cx="914" cy="210" r="12" fill="#27ae60"/>
+    <text x="914" y="215" text-anchor="middle" font-size="12" fill="#fff" font-weight="700">✓</text>
+    <text x="936" y="219" font-size="22" font-weight="600" fill="#333" font-family="Inter, sans-serif">Navigate to catalog</text>
+  </g>
+
+  <!-- Web Arrow 1→2 -->
+  <g class="anim" id="web-a2">
+    <path d="M1151 210 L1189 210" fill="none" stroke="#3a414a" stroke-width="2" marker-end="url(#arrowhead)"/>
+  </g>
+
+  <!-- Web Step 2: Search for iPad Pro ✓ -->
+  <g class="anim" id="web-s2">
+    <rect x="1195" y="185" width="260" height="50" rx="6" fill="#fff" stroke="#27ae60" stroke-width="2.5"/>
+    <circle cx="1218" cy="210" r="12" fill="#27ae60"/>
+    <text x="1218" y="215" text-anchor="middle" font-size="12" fill="#fff" font-weight="700">✓</text>
+    <text x="1240" y="219" font-size="22" font-weight="600" fill="#333" font-family="Inter, sans-serif">Search for iPad Pro</text>
+  </g>
+
+  <!-- Web Arrow to collapsed (down connector) -->
+  <g class="anim" id="web-a3">
+    <path d="M1455 210 h30 a8 8 0 0 1 8 8 v48 a8 8 0 0 1 -8 8 h-647 a8 8 0 0 0 -8 8 v48 a8 8 0 0 0 8 8 h14" fill="none" stroke="#3a414a" stroke-width="2" marker-end="url(#arrowhead)"/>
+  </g>
+
+  <!-- Web Collapsed steps box (dashed) -->
+  <g class="anim" id="web-collapsed">
+    <!-- Dashed border box -->
+    <rect x="852" y="280" width="445" height="116" rx="8" fill="#fef8e0" stroke="#c0a040" stroke-width="2" stroke-dasharray="8,4"/>
+    <text x="872" y="310" font-size="20" fill="#886622" font-family="Inter, sans-serif">Click button, Wait for iframe, Scroll, Retry, ...</text>
+    <text x="872" y="332" font-size="20" fill="#886622" font-family="Inter, sans-serif">Handle Popup, Click again, ...</text>
+    <text x="1140" y="370" font-size="20" fill="#886622" font-style="italic" font-family="Inter, sans-serif">[x16 steps]</text>
+  </g>
+
+  <!-- Web Arrow collapsed → submit -->
+  <g class="anim" id="web-a4">
+    <path d="M1297 338 L1336 338" fill="none" stroke="#3a414a" stroke-width="2" marker-end="url(#arrowhead)"/>
+  </g>
+
+  <!-- Web Step 3: Submit incomplete order ✗ -->
+  <g class="anim" id="web-s3">
+    <rect x="1342" y="313" width="316" height="50" rx="6" fill="#fff" stroke="#e74c3c" stroke-width="2.5"/>
+    <circle cx="1365" cy="338" r="12" fill="#e74c3c"/>
+    <text x="1365" y="343" text-anchor="middle" font-size="14" fill="#fff" font-weight="700">✗</text>
+    <text x="1387" y="347" font-size="22" font-weight="600" fill="#333" font-family="Inter, sans-serif">Submit incomplete order</text>
+  </g>
+
+  <!-- Web Result -->
+  <g class="anim" id="web-result">
+    <rect x="1008" y="415" width="460" height="50" rx="6" fill="#fcc" stroke="#e74c3c" stroke-width="2.5"/>
+    <text x="1238" y="448" text-anchor="middle" font-size="28" font-weight="700" fill="#c0392b" font-family="Inter, sans-serif">✗ FAIL | 25 steps | $4.49 | 182s</text>
+  </g>
+
+  <!-- ══════════════════════════════════════════════════════ -->
+  <!-- TERMINAL AGENT PANEL -->
+  <!-- ══════════════════════════════════════════════════════ -->
+  <rect x="3" y="508.15" width="1663.1" height="397.34" rx="6" fill="#edf5ff"/>
+  <rect x="3" y="508.15" width="1663.1" height="56.4" rx="6" fill="#cfe4ff"/>
+  <text x="841" y="546" text-anchor="middle" font-size="28" font-weight="700" fill="#1a7040" font-family="Inter, sans-serif">Terminal Agent 🖥️</text>
+
+  <!-- Terminal Step 1: Query Catalog API ✓ -->
+  <g class="anim" id="term-s1">
+    <!-- Agent icon -->
+
+    <text x="140" y="615" text-anchor="middle" font-size="40">🤖</text>
+    <!-- Arrow -->
+    <path d="M166 607 L205 607" fill="none" stroke="#3a414a" stroke-width="2" marker-end="url(#arrowhead)"/>
+    <!-- Box -->
+    <rect x="211" y="582" width="260" height="50" rx="6" fill="#fff" stroke="#27ae60" stroke-width="2.5"/>
+    <circle cx="234" cy="607" r="12" fill="#27ae60"/>
+    <text x="234" y="612" text-anchor="middle" font-size="12" fill="#fff" font-weight="700">✓</text>
+    <text x="256" y="616" font-size="22" font-weight="600" fill="#333" font-family="Inter, sans-serif">Query Catalog API</text>
+  </g>
+
+  <!-- Terminal Arrow 1→2 -->
+  <g class="anim" id="term-a2">
+    <path d="M471 607 L541 607" fill="none" stroke="#3a414a" stroke-width="2" marker-end="url(#arrowhead)"/>
+  </g>
+
+  <!-- Terminal Step 2: POST order with JSON payload ✗ -->
+  <g class="anim" id="term-s2">
+    <rect x="547" y="582" width="440" height="50" rx="6" fill="#fff" stroke="#e74c3c" stroke-width="2.5"/>
+    <circle cx="570" cy="607" r="12" fill="#e74c3c"/>
+    <text x="570" y="612" text-anchor="middle" font-size="14" fill="#fff" font-weight="700">✗</text>
+    <text x="592" y="616" font-size="22" font-weight="600" fill="#333" font-family="Inter, sans-serif">POST order with JSON payload</text>
+    <!-- Annotation -->
+    <text x="1000" y="596" font-size="18" fill="#996633" font-style="italic" font-family="Inter, sans-serif">JSON quoting error</text>
+  </g>
+
+  <!-- Terminal Arrow 2→3 (down connector) -->
+  <g class="anim" id="term-a3">
+    <path d="M987 607 h30 a8 8 0 0 1 8 8 v27 a8 8 0 0 1 -8 8 h-700 a8 8 0 0 0 -8 8 v27 a8 8 0 0 0 8 8 h14" fill="none" stroke="#3a414a" stroke-width="2" marker-end="url(#arrowhead)"/>
+    <text x="165" y="678" font-size="18" fill="#996633" font-style="italic" font-family="Inter, sans-serif">Use filesystem</text>
+    <text x="165" y="692" font-size="18" fill="#996633" font-style="italic" font-family="Inter, sans-serif">as workaround</text>
+  </g>
+
+  <!-- Terminal Step 3: Write payload ✓ -->
+  <g class="anim" id="term-s3">
+    <rect x="331" y="668" width="440" height="50" rx="6" fill="#fff" stroke="#27ae60" stroke-width="2.5"/>
+    <circle cx="354" cy="693" r="12" fill="#27ae60"/>
+    <text x="354" y="698" text-anchor="middle" font-size="12" fill="#fff" font-weight="700">✓</text>
+    <text x="376" y="702" font-size="22" font-weight="600" fill="#333" font-family="Inter, sans-serif">Write payload to /tmp/payload.json</text>
+  </g>
+
+  <!-- Terminal Arrow 3→4 -->
+  <g class="anim" id="term-a4">
+    <path d="M771 693 L843 693" fill="none" stroke="#3a414a" stroke-width="2" marker-end="url(#arrowhead)"/>
+  </g>
+
+  <!-- Terminal Step 4: POST with curl -d @file ✗ -->
+  <g class="anim" id="term-s4">
+    <rect x="849" y="668" width="319" height="50" rx="6" fill="#fff" stroke="#e74c3c" stroke-width="2.5"/>
+    <circle cx="872" cy="693" r="12" fill="#e74c3c"/>
+    <text x="872" y="698" text-anchor="middle" font-size="14" fill="#fff" font-weight="700">✗</text>
+    <text x="894" y="702" font-size="22" font-weight="600" fill="#333" font-family="Inter, sans-serif">POST with curl -d @file</text>
+    <!-- Annotation -->
+    <text x="1180" y="668" font-size="18" fill="#996633" font-style="italic" font-family="Inter, sans-serif">Formatting fixed! but</text>
+    <text x="1180" y="682" font-size="18" fill="#996633" font-style="italic" font-family="Inter, sans-serif">error 404 (wrong endpoint)</text>
+  </g>
+
+  <!-- Terminal Arrow 4→5 (down connector) -->
+  <g class="anim" id="term-a5">
+    <path d="M1168 693 h30 a8 8 0 0 1 8 8 v28 a8 8 0 0 1 -8 8 h-681 a8 8 0 0 0 -8 8 v28 a8 8 0 0 0 8 8 h14" fill="none" stroke="#3a414a" stroke-width="2" marker-end="url(#arrowhead)"/>
+  </g>
+
+  <!-- Terminal Step 5: Try endpoint #2 ✗ -->
+  <g class="anim" id="term-s5">
+    <rect x="531" y="756" width="319" height="50" rx="6" fill="#fff" stroke="#e74c3c" stroke-width="2.5"/>
+    <circle cx="554" cy="781" r="12" fill="#e74c3c"/>
+    <text x="554" y="786" text-anchor="middle" font-size="14" fill="#fff" font-weight="700">✗</text>
+    <text x="576" y="790" font-size="22" font-weight="600" fill="#333" font-family="Inter, sans-serif">Try endpoint #2</text>
+    <text x="530" y="828" font-size="18" fill="#996633" font-style="italic" font-family="Inter, sans-serif">error 404</text>
+  </g>
+
+  <!-- Terminal Arrow 5→6 -->
+  <g class="anim" id="term-a6">
+    <path d="M850 781 L973 781" fill="none" stroke="#3a414a" stroke-width="2" marker-end="url(#arrowhead)"/>
+  </g>
+
+  <!-- Terminal Step 6: Try endpoint #3 ✓ -->
+  <g class="anim" id="term-s6">
+    <rect x="979" y="756" width="319" height="50" rx="6" fill="#fff" stroke="#27ae60" stroke-width="2.5"/>
+    <circle cx="1002" cy="781" r="12" fill="#27ae60"/>
+    <text x="1002" y="786" text-anchor="middle" font-size="12" fill="#fff" font-weight="700">✓</text>
+    <text x="1024" y="790" font-size="22" font-weight="600" fill="#333" font-family="Inter, sans-serif">Try endpoint #3</text>
+    <text x="1310" y="758" font-size="18" fill="#996633" font-style="italic" font-family="Inter, sans-serif">Order placed! Discovers correct</text>
+    <text x="1310" y="772" font-size="18" fill="#996633" font-style="italic" font-family="Inter, sans-serif">endpoint through exploration</text>
+  </g>
+
+  <!-- Terminal Arrow 6→7 (down connector) -->
+  <g class="anim" id="term-a7">
+    <path d="M1298 781 h30 a8 8 0 0 1 8 8 v26.5 a8 8 0 0 1 -8 8 h-228 a8 8 0 0 0 -8 8 v26.5 a8 8 0 0 0 8 8 h14" fill="none" stroke="#3a414a" stroke-width="2" marker-end="url(#arrowhead)"/>
+    <text x="1510" y="828" font-size="18" fill="#996633" font-style="italic" font-family="Inter, sans-serif">Confirmed!</text>
+  </g>
+
+  <!-- Terminal Step 7: Verify order ✓ -->
+  <g class="anim" id="term-s7">
+    <rect x="1114" y="841" width="508" height="50" rx="6" fill="#fff" stroke="#27ae60" stroke-width="2.5"/>
+    <circle cx="1137" cy="866" r="12" fill="#27ae60"/>
+    <text x="1137" y="871" text-anchor="middle" font-size="12" fill="#fff" font-weight="700">✓</text>
+    <text x="1159" y="875" font-size="22" font-weight="600" fill="#333" font-family="Inter, sans-serif">Verify order with GET, parse with jq</text>
+  </g>
+
+  <!-- Terminal Result -->
+  <g class="anim" id="term-result">
+    <rect x="208" y="839" width="558" height="55" rx="6" fill="#c8f0d0" stroke="#27ae60" stroke-width="2.5"/>
+    <text x="487" y="874" text-anchor="middle" font-size="28" font-weight="700" fill="#1a6b3a" font-family="Inter, sans-serif">🏆 ✅ SUCCESS | 11 steps | $0.78 | 51s</text>
+  </g>
+
+</svg>
+
+<!-- Caption screenshot -->
+<div class="caption"><img src="figure_caption.png" alt="Caption"></div>
+
+<script>
+function reveal(id) {
+  const el = document.getElementById(id);
+  if (el) el.classList.add('visible');
+}
+
+const timeline = [
+  // All agents first steps appear together
+  [700,   ['mcp-s1', 'web-s1', 'term-s1']],
+  [1400,  ['web-a2']],
+  [1700,  ['web-s2', 'term-a2', 'term-s2']],
+
+  // MCP arrow + step 2
+  [2500,  ['mcp-a2']],
+  [2900,  ['mcp-s2']],
+
+  // Web collapsed
+  [3100,  ['web-a3']],
+  [3500,  ['web-collapsed']],
+
+  // Terminal row 2
+  [3600,  ['term-a3']],
+  [4000,  ['term-s3']],
+
+  // MCP step 3
+  [4200,  ['mcp-a3']],
+  [4600,  ['mcp-s3']],
+
+  // Web submit + arrow
+  [4200,  ['web-a4', 'web-s3']],
+
+  // Terminal step 4
+  [4800,  ['term-a4']],
+  [5100,  ['term-s4']],
+
+  // MCP result
+  [5400,  ['mcp-result']],
+
+  // Web result
+  [5900,  ['web-result']],
+
+  // Terminal step 5
+  [6200,  ['term-a5']],
+  [6600,  ['term-s5']],
+
+  // Terminal step 6
+  [7300,  ['term-a6']],
+  [7600,  ['term-s6']],
+
+  // Terminal step 7
+  [8400,  ['term-a7']],
+  [8800,  ['term-s7']],
+
+  // Terminal result
+  [9800,  ['term-result']],
+];
+
+window.addEventListener('load', () => {
+  timeline.forEach(([delay, ids]) => {
+    setTimeout(() => ids.forEach(id => reveal(id)), delay);
+  });
+});
+</script>
+</body>
+</html>

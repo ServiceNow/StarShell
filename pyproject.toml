@@ -1,0 +1,27 @@
+[project]
+name = "starshell"
+version = "0.1.0"
+requires-python = ">=3.11"
+dependencies = [
+    "openai-agents[litellm]>=0.8",
+    "python-dotenv",
+    "mcp",
+    "boto3",
+    "google-cloud-aiplatform",
+    "chainlit",
+    "streamlit",
+    "datasets",
+    "servicenow-mcp",
+    "pytest",
+    "requests",
+]
+
+[tool.uv.sources]
+servicenow-mcp = { git = "https://github.com/patricebechard/servicenow-mcp.git" }
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/starshell"]
